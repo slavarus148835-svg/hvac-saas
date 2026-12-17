@@ -24,14 +24,6 @@
   ],
   "crons": [
     {
-      "path": "/api/cron/telegram-daily-report",
-      "schedule": "0 8 * * *"
-    },
-    {
-      "path": "/api/cron/telegram-weekly-report",
-      "schedule": "0 9 * * 1"
-    },
-    {
       "path": "/api/cron/trial-recovery",
       "schedule": "0 12 * * *"
     }

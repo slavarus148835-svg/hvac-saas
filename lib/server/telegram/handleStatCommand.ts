@@ -46,7 +46,7 @@ export async function handleTelegramStatCommand(
     const db = getAdminDb();
     if (!db) throw new Error("FIRESTORE_ADMIN_UNAVAILABLE");
     const built = await Promise.race([
-      buildAdminTelegramStats(db, "yesterday"),
+      buildAdminTelegramStats(db),
       new Promise<never>((_, reject) => {
         setTimeout(() => reject(new Error("STAT_BUILD_TIMEOUT")), STAT_BUILD_TIMEOUT_MS);
       }),

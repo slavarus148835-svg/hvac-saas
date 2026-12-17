@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getAdminDb } from "@/lib/firebaseAdmin";
-import { handleTelegramStatCommand } from "@/lib/server/telegram/handleStatCommand";
+import { buildAdminTelegramStats } from "@/lib/server/adminTelegramStats";
 import { telegramGetWebhookInfo } from "@/lib/server/telegramBotApiDebug";
 import { isTelegramAdmin, parseAdminTelegramIds } from "@/lib/server/telegram/telegramAdminAuth";
 import { sendTelegramMessage } from "@/lib/server/sendTelegramMessage";
@@ -52,8 +52,8 @@ export async function GET(req: Request) {
     const allowed = isTelegramAdmin({ chatId });
     result.statDryRun = { chatId, allowed };
     if (allowed) {
-      await handleTelegramStatCommand({ chatId });
-      result.statDryRun = { ...(result.statDryRun as object), invoked: true };
+      const stats = await buildAdminTelegramStats(db);
+      result.statDryRun = { ...(result.statDryRun as object), invoked: true, sent: false, ...stats };
     }
   } else if (chatId && url.searchParams.get("ping") === "1") {
     const ping = await sendTelegramMessage(chatId, "DEBUG: telegram-webhook-test ping OK");
