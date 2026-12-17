@@ -1,4 +1,5 @@
-import { buildTelegramUltraLightStatsReport } from "@/lib/server/statsGlobalCounters";
+import { buildAdminTelegramStats } from "@/lib/server/adminTelegramStats";
+import { getAdminDb } from "@/lib/firebaseAdmin";
 import { isFirestoreCapacityError } from "@/lib/server/statsUsersSnapshot";
 import {
   sendTelegramMessage,
@@ -42,8 +43,10 @@ export async function handleTelegramStatCommand(
     logStat("STAT_COMMAND_BUILD_STARTED", { chatId });
     const funnelStartedAt = Date.now();
 
+    const db = getAdminDb();
+    if (!db) throw new Error("FIRESTORE_ADMIN_UNAVAILABLE");
     const built = await Promise.race([
-      buildTelegramUltraLightStatsReport(Date.now()),
+      buildAdminTelegramStats(db, "yesterday"),
       new Promise<never>((_, reject) => {
         setTimeout(() => reject(new Error("STAT_BUILD_TIMEOUT")), STAT_BUILD_TIMEOUT_MS);
       }),
@@ -53,9 +56,7 @@ export async function handleTelegramStatCommand(
       chatId,
       funnelDurationMs: Date.now() - funnelStartedAt,
       reportLength: built.text.length,
-      firestoreReads: built.meta.reads,
-      readDurationMs: built.meta.durationMs,
-      globalFound: built.meta.globalFound,
+      firestoreReads: built.reads,
     });
 
     const chunks = await sendTelegramMessageChunks(chatId, built.text);
