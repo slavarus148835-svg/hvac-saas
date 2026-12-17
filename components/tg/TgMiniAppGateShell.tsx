@@ -107,8 +107,9 @@ export function TgMiniAppGateShell({
         <h1 style={title}>HVAC SaaS</h1>
         <div style={card}>
           <p style={{ margin: 0, fontSize: 15, color: "#64748b", lineHeight: 1.5 }}>
-            Откройте приложение из Telegram-бота HVAC-SaaS, чтобы войти.
+            Эта страница предназначена для Telegram. Вы можете пользоваться тем же аккаунтом в браузере.
           </p>
+          <Link href="/login" style={{ ...btn, marginTop: 16 }}>Войти на сайте</Link>
         </div>
       </div>
     );

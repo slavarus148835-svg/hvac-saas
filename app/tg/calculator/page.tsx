@@ -87,9 +87,9 @@ const page: React.CSSProperties = {
   minHeight: "100dvh",
   maxHeight: "100dvh",
   overflowY: "auto",
-  scrollPaddingBottom: "calc(200px + env(safe-area-inset-bottom, 0px))",
+  scrollPaddingBottom: "calc(270px + env(safe-area-inset-bottom, 0px))",
   padding:
-    "max(12px, env(safe-area-inset-top)) 16px calc(200px + env(safe-area-inset-bottom))",
+    "max(12px, env(safe-area-inset-top)) 16px calc(270px + env(safe-area-inset-bottom))",
   maxWidth: 440,
   margin: "0 auto",
   fontFamily:
@@ -2141,9 +2141,9 @@ export default function TgCalculatorPage() {
               position: "fixed",
               left: 0,
               right: 0,
-              bottom: 0,
+              bottom: ready && authUi === "profile" && calcPhase === "ready" ? "calc(var(--tc-bottom-nav) + env(safe-area-inset-bottom, 0px))" : 0,
               zIndex: 50,
-              paddingBottom: "max(12px, env(safe-area-inset-bottom))",
+              paddingBottom: 12,
               paddingTop: 10,
               background: "rgba(248,250,252,0.97)",
               backdropFilter: "blur(8px)",

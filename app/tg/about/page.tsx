@@ -10,7 +10,7 @@ import { prepareTelegramMiniAppShell, waitForTelegramWebApp } from "@/lib/telegr
 const page: React.CSSProperties = {
   minHeight: "100dvh",
   padding:
-    "max(12px, env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom))",
+    "max(12px, env(safe-area-inset-top)) 16px calc(92px + env(safe-area-inset-bottom, 0px))",
   maxWidth: 440,
   margin: "0 auto",
   fontFamily:

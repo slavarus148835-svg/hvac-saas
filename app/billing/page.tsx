@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { WorkspaceFrame } from "@/components/WorkspaceNavigation";
 import { useEffect, useMemo, useState } from "react";
 import { onAuthStateChanged } from "firebase/auth";
 import { doc, getDocFromServer, setDoc } from "firebase/firestore";
@@ -241,7 +242,7 @@ export default function BillingPage() {
   );
 
   return (
-    <div style={pageStyle}>
+    <WorkspaceFrame><div style={pageStyle}>
       {paymentFailedFromBank ? (
         <div style={noticeBannerFail}>
           Оплата не завершена или отменена. Можно оформить доступ снова — спишется только успешный платёж.
@@ -415,7 +416,7 @@ export default function BillingPage() {
           Назад в кабинет
         </button>
       </div>
-    </div>
+    </div></WorkspaceFrame>
   );
 }
 

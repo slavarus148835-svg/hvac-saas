@@ -2,7 +2,7 @@ import { isTelegramMiniApp } from "@/lib/telegramMiniApp";
 import { getSafePostLoginPath } from "@/lib/safeRedirect";
 
 /** Куда вернуть пользователя после регистрации / verify из Telegram-сценария. */
-export const DEFAULT_TELEGRAM_POST_AUTH_RETURN = "/tg/calculator";
+export const DEFAULT_TELEGRAM_POST_AUTH_RETURN = "/tg/workspace";
 
 export const TG_POST_AUTH_RETURN_STORAGE_KEY = "hvac_tg_post_auth_return_to";
 export const TG_POST_AUTH_FLOW_FLAG_KEY = "hvac_tg_post_auth_flow";
@@ -29,7 +29,7 @@ export function getSafeTelegramPostAuthReturnPath(
   }
   if (!decoded.startsWith("/")) return DEFAULT_TELEGRAM_POST_AUTH_RETURN;
   if (decoded.startsWith("//")) return DEFAULT_TELEGRAM_POST_AUTH_RETURN;
-  if (decoded.includes("://")) return DEFAULT_TELEGRAM_POST_AUTH_RETURN;
+  if (decoded.includes("://") || decoded.includes("\\") || /[\u0000-\u001f\u007f]/.test(decoded)) return DEFAULT_TELEGRAM_POST_AUTH_RETURN;
   const pathOnly = decoded.split("?")[0] ?? "";
   if (pathOnly !== "/tg" && !pathOnly.startsWith("/tg/")) {
     return DEFAULT_TELEGRAM_POST_AUTH_RETURN;
@@ -126,11 +126,7 @@ export function resolvePostAuthRedirectPath(params?: {
     }
   }
 
-  if (params?.registrationSource === "telegram_mini_app") {
-    clearTelegramPostAuthFlow();
-    return DEFAULT_TELEGRAM_POST_AUTH_RETURN;
-  }
-
+  // registrationSource records where the account was created, not where this sign-in occurs.
   if (typeof window !== "undefined" && isTelegramMiniApp()) {
     clearTelegramPostAuthFlow();
     return DEFAULT_TELEGRAM_POST_AUTH_RETURN;

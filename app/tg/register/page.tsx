@@ -60,7 +60,7 @@ export default function TgRegisterPage() {
       const boot = await bootstrapMiniApp(initData);
       if (cancelled) return;
       if (boot.ok && boot.profile) {
-        router.replace("/tg/calculator");
+        router.replace(DEFAULT_TELEGRAM_POST_AUTH_RETURN);
         return;
       }
       if (boot.ok && boot.pending_email_registration) {

@@ -18,7 +18,7 @@ import { TgChannelPromoCard } from "@/components/tg/TgChannelPromoCard";
 const page: React.CSSProperties = {
   minHeight: "100dvh",
   padding:
-    "max(20px, env(safe-area-inset-top)) 16px max(32px, env(safe-area-inset-bottom))",
+    "max(20px, env(safe-area-inset-top)) 16px calc(92px + env(safe-area-inset-bottom, 0px))",
   maxWidth: 440,
   margin: "0 auto",
   fontFamily:

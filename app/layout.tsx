@@ -18,7 +18,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "HVAC SaaS — сервис для мастеров",
+  title: "TANEEV.CLIMATE — сервис для мастеров",
+  appleWebApp: { capable: true, title: "TANEEV.CLIMATE", statusBarStyle: "default" },
+  icons: { apple: "/workspace-icon-180.png" },
   description:
     "Калькулятор монтажа кондиционеров, прайс и история расчётов для мастеров и бригад.",
 };

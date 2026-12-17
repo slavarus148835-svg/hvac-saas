@@ -72,7 +72,7 @@ const btnSecondary: CSSProperties = {
 export default function TgMiniAppHomePage() {
   const router = useRouter();
   const [inBrowser, setInBrowser] = useState<boolean | null>(null);
-  const access = useTgMiniAppAccess({ enabled: inBrowser === false, requireTelegram: true });
+  const access = useTgMiniAppAccess({ enabled: inBrowser === false, requireTelegram: true, requireSubscription: false });
   const [showOnboarding, setShowOnboarding] = useState(false);
   const [onboardingChecked, setOnboardingChecked] = useState(false);
 
@@ -101,7 +101,7 @@ export default function TgMiniAppHomePage() {
       if (cancelled) return;
       setOnboardingChecked(true);
       if (show) setShowOnboarding(true);
-      else router.replace("/tg/calculator");
+      else router.replace("/tg/workspace");
     });
     return () => {
       cancelled = true;
@@ -133,21 +133,14 @@ export default function TgMiniAppHomePage() {
           onLoad={() => prepareTelegramMiniAppShell(window.Telegram?.WebApp ?? null)}
         />
         <div style={page}>
-          <h1 style={title}>HVAC SaaS</h1>
+          <h1 style={title}>TANEEV.CLIMATE</h1>
           <p style={sub}>
-            Калькулятор для монтажников кондиционеров. Откройте Mini App в Telegram — там доступны
-            расчёты, история и кабинет.
+            Работайте в браузере или Telegram: расчёты, история и один аккаунт.
           </p>
-          <button
-            type="button"
-            style={btn}
-            onClick={() => openTelegramExternalLink(miniAppUrl)}
-          >
+          <Link href="/login" style={btn}>Войти на сайте</Link>
+          <button type="button" style={btnSecondary} onClick={() => openTelegramExternalLink(miniAppUrl)}>
             Открыть Mini App в Telegram
           </button>
-          <Link href="/login" style={btnSecondary}>
-            Войти на сайте
-          </Link>
           <p style={{ margin: "16px 0 0", fontSize: 13, color: "#94a3b8", lineHeight: 1.45 }}>
             Ссылка:{" "}
             <a href={miniAppUrl} style={{ color: "#0f172a", wordBreak: "break-all" }}>
@@ -171,7 +164,7 @@ export default function TgMiniAppHomePage() {
         <TgMiniAppOnboarding
           onComplete={() => {
             void completeMiniAppStoreOnboarding().then(() => {
-              router.replace("/tg/calculator");
+              router.replace("/tg/workspace");
             });
           }}
         />
@@ -182,7 +175,7 @@ export default function TgMiniAppHomePage() {
   if (access.phase === "ready" && onboardingChecked && !showOnboarding) {
     return (
       <div style={{ ...page, display: "flex", alignItems: "center", justifyContent: "center" }}>
-        <p style={{ margin: 0, color: "#64748b", fontSize: 16 }}>Открываем калькулятор…</p>
+        <p style={{ margin: 0, color: "#64748b", fontSize: 16 }}>Открываем рабочее пространство…</p>
       </div>
     );
   }
@@ -201,6 +194,8 @@ export default function TgMiniAppHomePage() {
           profile={access.profile}
           errorMessage={access.errorMessage}
           onLinked={() => access.refresh()}
+          onEmailVerified={() => access.refresh()}
+          onRetryLogin={() => access.refresh()}
         />
         <div style={{ maxWidth: 440, margin: "0 auto", padding: "0 16px 24px" }}>
           <TgMiniAppLegalFooter />

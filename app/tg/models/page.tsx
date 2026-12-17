@@ -27,7 +27,7 @@ const page: React.CSSProperties = {
   overflowY: "auto",
   scrollPaddingBottom: "calc(96px + env(safe-area-inset-bottom, 0px))",
   padding:
-    "max(12px, env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom))",
+    "max(12px, env(safe-area-inset-top)) 16px calc(92px + env(safe-area-inset-bottom, 0px))",
   maxWidth: 440,
   margin: "0 auto",
   fontFamily:

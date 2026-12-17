@@ -1,6 +1,7 @@
 "use client";
 
 import { ComponentType, useEffect, useRef, useState } from "react";
+import { WorkspaceFrame } from "@/components/WorkspaceNavigation";
 import { useRouter } from "next/navigation";
 import { onAuthStateChanged } from "firebase/auth";
 import { doc, getDocFromServer } from "firebase/firestore";
@@ -120,6 +121,6 @@ export function withFeatureGuard<P extends object>(
       );
     }
 
-    return <WrappedComponent {...props} />;
+    return <WorkspaceFrame><WrappedComponent {...props} /></WorkspaceFrame>;
   };
 }

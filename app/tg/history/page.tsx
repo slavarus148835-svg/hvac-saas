@@ -29,7 +29,7 @@ const page: React.CSSProperties = {
   background: "#f8fafc",
   color: "#0f172a",
   boxSizing: "border-box",
-  paddingBottom: "max(32px, env(safe-area-inset-bottom))",
+  paddingBottom: "calc(92px + env(safe-area-inset-bottom, 0px))",
 };
 
 const title: React.CSSProperties = {

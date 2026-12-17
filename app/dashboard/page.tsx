@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import { WorkspaceFrame } from "@/components/WorkspaceNavigation";
+import { WorkspaceOverview } from "@/components/WorkspaceOverview";
 import { onAuthStateChanged, signOut, User } from "firebase/auth";
 import {
   collection,
@@ -465,7 +467,7 @@ export default function DashboardPage() {
     [profile]
   );
   const visibleFeatureCards = useMemo(
-    () => featureCards.filter((c) => c.key !== "billing" || salesActive),
+    () => featureCards.filter((c) => c.key === "profile" || (c.key === "billing" && salesActive)),
     [salesActive]
   );
   const trialEndLabel =
@@ -479,33 +481,8 @@ export default function DashboardPage() {
   }
 
   return (
-    <div style={pageStyle}>
-      <div style={dashChannelCard}>
-        <div style={dashChannelTitle}>📌 Канал для монтажников</div>
-        <p style={dashChannelLead}>Я делюсь:</p>
-        <ul style={dashChannelList}>
-          <li>лайфхаками по работе</li>
-          <li>разбором ремонта и диагностики</li>
-          <li>обновлениями сервиса</li>
-          <li>отвечаю на вопросы</li>
-        </ul>
-        <a
-          href="https://t.me/hvac_saas"
-          target="_blank"
-          rel="noopener noreferrer"
-          style={dashChannelBtn}
-        >
-          Открыть канал
-        </a>
-      </div>
-
-      {!isTelegramMiniApp() ? (
-        <TelegramMiniAppLinkBlock
-          telegramUserId={profile?.telegramUserId}
-          telegramUsername={profile?.telegramUsername}
-        />
-      ) : null}
-
+    <WorkspaceFrame><div style={pageStyle}>
+      <WorkspaceOverview mode="web"/>
       {showPaymentReturnBanner ? (
         <div
           style={{
@@ -716,8 +693,8 @@ export default function DashboardPage() {
       <div style={topCard}>
         <div style={topHeader}>
           <div>
-            <div style={smallLabel}>Личный кабинет</div>
-            <h1 style={titleStyle}>HVAC SaaS</h1>
+            <div style={smallLabel}>Аккаунт</div>
+            <h2 style={titleStyle}>Ваш доступ</h2>
           </div>
 
           <div
@@ -904,7 +881,33 @@ export default function DashboardPage() {
           <div style={menuText}>Автор сервиса, цели продукта и контакты</div>
         </button>
       </div>
-    </div>
+      <div style={dashChannelCard}>
+        <div style={dashChannelTitle}>📌 Канал для монтажников</div>
+        <p style={dashChannelLead}>Я делюсь:</p>
+        <ul style={dashChannelList}>
+          <li>лайфхаками по работе</li>
+          <li>разбором ремонта и диагностики</li>
+          <li>обновлениями сервиса</li>
+          <li>отвечаю на вопросы</li>
+        </ul>
+        <a
+          href="https://t.me/hvac_saas"
+          target="_blank"
+          rel="noopener noreferrer"
+          style={dashChannelBtn}
+        >
+          Открыть канал
+        </a>
+      </div>
+
+      {!isTelegramMiniApp() ? (
+        <TelegramMiniAppLinkBlock
+          telegramUserId={profile?.telegramUserId}
+          telegramUsername={profile?.telegramUsername}
+        />
+      ) : null}
+
+    </div></WorkspaceFrame>
   );
 }
 

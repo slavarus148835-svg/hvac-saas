@@ -34,7 +34,7 @@ export type TelegramWebApp = {
 };
 
 export function prepareTelegramMiniAppShell(wa: TelegramWebApp | null) {
-  if (!wa) return;
+  if (!wa || typeof wa.initData !== "string" || !wa.initData.trim()) return;
   try {
     wa.ready();
   } catch {
@@ -77,7 +77,7 @@ export function getTelegramInitData(): string {
 }
 
 export function isTelegramMiniApp(): boolean {
-  return Boolean(getTelegramWebApp());
+  return getTelegramInitData().trim().length > 0;
 }
 
 const DEFAULT_WAIT_INTERVAL_MS = 200;
@@ -102,7 +102,7 @@ export function waitForTelegramWebApp(options?: {
     const run = () => {
       attempt += 1;
       const wa = window.Telegram?.WebApp ?? null;
-      if (wa) {
+      if (wa && typeof wa.initData === "string" && wa.initData.trim()) {
         resolve(wa);
         return;
       }

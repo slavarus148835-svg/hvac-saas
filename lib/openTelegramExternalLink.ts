@@ -1,4 +1,4 @@
-import { getTelegramWebApp } from "@/lib/telegramMiniApp";
+import { getTelegramWebApp, isTelegramMiniApp } from "@/lib/telegramMiniApp";
 
 /** Открывает t.me / внешнюю ссылку внутри Telegram Mini App или в браузере. */
 export function openTelegramExternalLink(url: string) {
@@ -6,7 +6,7 @@ export function openTelegramExternalLink(url: string) {
   const trimmed = url.trim();
   if (!trimmed) return;
 
-  const wa = getTelegramWebApp();
+  const wa = isTelegramMiniApp() ? getTelegramWebApp() : null;
   const isTelegramHost =
     /^https?:\/\/(t\.me|telegram\.me)\//i.test(trimmed) || trimmed.startsWith("tg://");
 
