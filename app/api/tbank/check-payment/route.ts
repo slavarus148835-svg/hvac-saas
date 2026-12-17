@@ -1,3 +1,4 @@
+import { fetchTbank } from "@/lib/server/tbank/fetchTbank";
 import { NextResponse } from "next/server";
 import { createHash } from "crypto";
 import { FieldValue } from "firebase-admin/firestore";
@@ -208,7 +209,7 @@ export async function POST(req: Request) {
   };
   const token = generateGetStateToken(getStatePayload);
 
-  const gsRes = await fetch(TBANK_GET_STATE_URL, {
+  const gsRes = await fetchTbank(TBANK_GET_STATE_URL, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({

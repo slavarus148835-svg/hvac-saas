@@ -1,3 +1,4 @@
+import { fetchTbank } from "@/lib/server/tbank/fetchTbank";
 import { NextResponse } from "next/server";
 import { createHash } from "crypto";
 import { getServerPublicOrigin } from "@/lib/siteUrl";
@@ -143,7 +144,7 @@ export async function POST(req: Request) {
 
     const Token = generateToken(payload);
 
-    const response = await fetch(TBANK_INIT_URL, {
+    const response = await fetchTbank(TBANK_INIT_URL, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
