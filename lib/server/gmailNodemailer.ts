@@ -1,4 +1,5 @@
 import nodemailer from "nodemailer";
+import { BEGET_HOST, BEGET_PORT, BEGET_SENDER, MAIL_DISPLAY_NAME, begetSmtpEnabled, begetSmtpConfigured, createBegetSmtpTransporter } from "@/lib/server/begetSmtp";
 
 const GMAIL_HOST = "smtp.gmail.com";
 const GMAIL_PORT = 587;
@@ -7,16 +8,19 @@ const GMAIL_PORT = 587;
 export const DEFAULT_GMAIL_SMTP_USER = "komfort.service.krasnodar@gmail.com";
 
 export function getGmailSmtpUser(): string {
+  if (begetSmtpEnabled()) return BEGET_SENDER;
   const fromEnv = String(process.env.GMAIL_SMTP_USER ?? process.env.SMTP_USER ?? "").trim();
   return fromEnv || DEFAULT_GMAIL_SMTP_USER;
 }
 
 /** App password или SMTP-пароль Gmail — задать в Vercel / .env.local, не коммитить. */
 export function getGmailSmtpPass(): string {
+  if (begetSmtpEnabled()) return process.env.BEGET_SMTP_PASSWORD?.trim() || "";
   return String(process.env.GMAIL_SMTP_PASS ?? process.env.SMTP_PASS ?? "").trim();
 }
 
 export function isGmailVerificationSmtpConfigured(): boolean {
+  if (begetSmtpEnabled()) return begetSmtpConfigured();
   return (
     String(process.env.SMTP_HOST || "").trim().length > 0 ||
     String(process.env.SMTP_USER || "").trim().length > 0 ||
@@ -25,16 +29,19 @@ export function isGmailVerificationSmtpConfigured(): boolean {
 }
 
 export function getSmtpHost(): string {
+  if (begetSmtpEnabled()) return BEGET_HOST;
   return String(process.env.SMTP_HOST || "").trim() || GMAIL_HOST;
 }
 
 export function getSmtpPort(): number {
+  if (begetSmtpEnabled()) return BEGET_PORT;
   const fromEnv = Number(String(process.env.SMTP_PORT || "").trim());
   if (Number.isFinite(fromEnv) && fromEnv > 0) return Math.trunc(fromEnv);
   return GMAIL_PORT;
 }
 
 export function getEmailFrom(): string {
+  if (begetSmtpEnabled()) return BEGET_SENDER;
   const fromEnv = String(process.env.EMAIL_FROM || "").trim();
   const smtpUser = String(process.env.SMTP_USER || "").trim();
   if (fromEnv) return fromEnv;
@@ -43,6 +50,7 @@ export function getEmailFrom(): string {
 }
 
 export function getSmtpEnvStatus() {
+  if (begetSmtpEnabled()) return { SMTP_HOST: true, SMTP_PORT: true, SMTP_USER: true, SMTP_PASS: begetSmtpConfigured(), EMAIL_FROM: true };
   return {
     SMTP_HOST: String(process.env.SMTP_HOST || "").trim().length > 0,
     SMTP_PORT: String(process.env.SMTP_PORT || "").trim().length > 0,
@@ -53,6 +61,7 @@ export function getSmtpEnvStatus() {
 }
 
 export function createGmailVerificationTransporter() {
+  if (begetSmtpEnabled()) return createBegetSmtpTransporter();
   const host = getSmtpHost();
   const port = getSmtpPort();
   const secure = port === 465;
@@ -94,7 +103,7 @@ async function sendCodeEmail(params: {
 
   const from = getEmailFrom();
   const info = await transporter.sendMail({
-    from: `Калькулятор кондиционеров <${from}>`,
+    from: begetSmtpEnabled() ? { name: MAIL_DISPLAY_NAME, address: from } : `Калькулятор кондиционеров <${from}>`,
     to: params.to,
     subject: params.subject,
     text: params.text,
@@ -153,7 +162,7 @@ export async function sendPlainGmailEmail(params: {
   const user = getGmailSmtpUser();
   try {
     await transporter.sendMail({
-      from: `Калькулятор кондиционеров <${user}>`,
+      from: begetSmtpEnabled() ? { name: MAIL_DISPLAY_NAME, address: user } : `Калькулятор кондиционеров <${user}>`,
       to: params.to,
       subject: params.subject,
       text: params.text,

@@ -1,0 +1,27 @@
+import assert from "node:assert/strict";
+import { begetSmtpEnabled, begetSmtpConfigured, createBegetSmtpTransporter } from "../lib/server/begetSmtp";
+import { getEmailFrom, getSmtpHost, getSmtpPort, getSmtpEnvStatus, isGmailVerificationSmtpConfigured } from "../lib/server/gmailNodemailer";
+
+process.env.SMTP_HOST="smtp.example.test";
+process.env.SMTP_PORT="587";
+process.env.SMTP_USER="old@example.test";
+process.env.EMAIL_FROM="old@example.test";
+process.env.SMTP_PASS="legacy-fixture";
+process.env.BEGET_SMTP_PASSWORD="beget-fixture";
+delete process.env.BEGET_SMTP_ENABLED;
+assert.equal(begetSmtpEnabled(), false);
+assert.equal(getEmailFrom(),"old@example.test");
+assert.equal(getSmtpHost(),"smtp.example.test");
+process.env.BEGET_SMTP_ENABLED="1";
+assert.equal(begetSmtpEnabled(), true);
+assert.equal(begetSmtpConfigured(), true);
+assert.equal(getEmailFrom(),"no-reply@taneevclimate.ru");
+assert.equal(getSmtpHost(),"smtp.beget.com");
+assert.equal(getSmtpPort(),465);
+assert.equal(getSmtpEnvStatus().SMTP_PASS,true);
+assert.equal(isGmailVerificationSmtpConfigured(),true);
+createBegetSmtpTransporter().close();
+delete process.env.BEGET_SMTP_PASSWORD;
+assert.equal(isGmailVerificationSmtpConfigured(),false);
+assert.throws(()=>createBegetSmtpTransporter(),/credential missing/);
+console.log("PASS: legacy unchanged, Beget selected only when enabled, missing secret fails closed");
