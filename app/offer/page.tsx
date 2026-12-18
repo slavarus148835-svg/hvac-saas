@@ -80,8 +80,8 @@ export default function PublicOfferPage() {
           </p>
           <p style={p}>
             Email:{" "}
-            <a href="mailto:komfort.service.krasnodar@gmail.com" style={link}>
-              komfort.service.krasnodar@gmail.com
+            <a href="mailto:support@taneevclimate.ru" style={link}>
+              support@taneevclimate.ru
             </a>
           </p>
         </article>

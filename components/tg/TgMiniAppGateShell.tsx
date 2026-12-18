@@ -146,8 +146,8 @@ export function TgMiniAppGateShell({
         <div style={card}>
           <p style={{ margin: 0, fontSize: 15, color: "#64748b", lineHeight: 1.5 }}>
             Аккаунт заблокирован. Напишите в поддержку:{" "}
-            <a href="mailto:Komfort.service.Krasnodar@gmail.com" style={{ color: "#0f172a" }}>
-              Komfort.service.Krasnodar@gmail.com
+            <a href="mailto:support@taneevclimate.ru" style={{ color: "#0f172a" }}>
+              support@taneevclimate.ru
             </a>
           </p>
         </div>

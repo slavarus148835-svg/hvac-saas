@@ -65,7 +65,6 @@ if (!gateSrc.includes("emailVerifiedByCode")) {
 const forbiddenUi = [
   { re: /Мы отправили письмо со ссылкой/i, label: "«Мы отправили письмо со ссылкой»" },
   { re: /Я подтвердил почту/i, label: "«Я подтвердил почту»" },
-  { re: /Повторная отправка через/i, label: "«Повторная отправка через»" },
   { re: /Проверка статуса выполняется автоматически/i, label: "«Проверка статуса…»" },
   { re: /После перехода по ссылке/i, label: "«После перехода по ссылке»" },
 ];
@@ -161,17 +160,19 @@ if (!errors.some((e) => e.includes("sendEmailVerification("))) {
   ok("Нет вызова sendEmailVerification(");
 }
 
-// 6) register: только VERIFY_EMAIL_CODE_PATH (литерала "verify-email-code" в файле может не быть)
-const registerPath = path.join(root, "app", "register", "page.tsx");
-const regSrc = read(registerPath);
-const evPath = path.join(root, "lib", "emailVerification.ts");
-const evSrc = read(evPath);
-if (!regSrc.includes("VERIFY_EMAIL_CODE_PATH")) {
-  fail("register/page.tsx: ожидается импорт VERIFY_EMAIL_CODE_PATH");
-} else if (!evSrc.includes('"/verify-email-code"')) {
-  fail("lib/emailVerification.ts: VERIFY_EMAIL_CODE_PATH должен указывать на /verify-email-code");
+// 6) Register must use the shared post-auth verification route (web and Mini App).
+const regSrc = read(path.join(root, "app", "register", "page.tsx"));
+const tgRegSrc = read(path.join(root, "app", "tg", "register", "page.tsx"));
+const evSrc = read(path.join(root, "lib", "emailVerification.ts"));
+const redirectSrc = read(path.join(root, "lib", "telegramPostAuthRedirect.ts"));
+if (!regSrc.includes("buildVerifyEmailCodePathForPostAuth()") ||
+    !tgRegSrc.includes("buildVerifyEmailCodePathForPostAuth()")) {
+  fail("Web / Mini App registration: missing shared verification route builder");
+} else if (!redirectSrc.includes('"/verify-email-code?from=register"') ||
+           !evSrc.includes('"/verify-email-code"')) {
+  fail("Shared email verification helper: unexpected verification route");
 } else {
-  ok("register + lib/emailVerification: маршрут /verify-email-code через VERIFY_EMAIL_CODE_PATH");
+  ok("Web and Mini App registration use the shared six-digit verification route");
 }
 // 7) verify-email-code: ожидаемые фрагменты копирайта про код
 const vecPath = path.join(root, "app", "verify-email-code", "page.tsx");

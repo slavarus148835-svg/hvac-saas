@@ -42,10 +42,10 @@ export default function PrivacyPolicyPage() {
         Контакты:
         <br />
         <a
-          href="mailto:Komfort.service.Krasnodar@gmail.com"
+          href="mailto:support@taneevclimate.ru"
           style={{ color: "#93c5fd", textDecoration: "none" }}
         >
-          Komfort.service.Krasnodar@gmail.com
+          support@taneevclimate.ru
         </a>
       </p>
     </TgLegalPageLayout>

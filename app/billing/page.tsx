@@ -388,8 +388,8 @@ export default function BillingPage() {
               Контакты:
               <br />
               Email:{" "}
-              <a href="mailto:komfort.service.krasnodar@gmail.com" style={trustLink}>
-                komfort.service.krasnodar@gmail.com
+              <a href="mailto:support@taneevclimate.ru" style={trustLink}>
+                support@taneevclimate.ru
               </a>
             </p>
             <p style={trustText}>

@@ -2,7 +2,7 @@
 
 export const ABOUT_SERVICE_TITLE = "О сервисе";
 
-export const ABOUT_SERVICE_EMAIL = "komfort.service.krasnodar@gmail.com";
+export const ABOUT_SERVICE_EMAIL = "support@taneevclimate.ru";
 
 export const TELEGRAM_CHANNEL_URL = "https://t.me/hvac_saas";
 
