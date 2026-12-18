@@ -122,7 +122,7 @@ export async function executePasswordResetSendCode(params: {
     const sent = await sendVerificationCodeEmail({
       to: email,
       code: plain,
-      subject: "Код восстановления пароля HVAC SaaS",
+      subject: "Код восстановления пароля TANEEV.CLIMATE",
       text,
     });
     console.log("PASSWORD_RESET_SEND_EMAIL_SUCCESS", { email, messageId: sent.messageId || null });

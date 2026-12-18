@@ -123,7 +123,7 @@ export async function sendVerificationCodeEmail(params: {
   subject?: string;
   text?: string;
 }): Promise<{ messageId: string }> {
-  const subject = params.subject ?? "Код подтверждения";
+  const subject = params.subject ?? "Код подтверждения TANEEV.CLIMATE";
   const text = params.text ?? `Ваш код подтверждения: ${params.code}`;
   try {
     return await sendCodeEmail({
@@ -144,7 +144,7 @@ export async function sendPasswordResetTestEmail(params: { to: string }): Promis
   return sendVerificationCodeEmail({
     to: params.to,
     code: "000000",
-    subject: "Код восстановления пароля HVAC SaaS",
+    subject: "Код восстановления пароля TANEEV.CLIMATE",
     text: "TEST PASSWORD RESET EMAIL",
   });
 }
